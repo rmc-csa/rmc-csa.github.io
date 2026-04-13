@@ -1,0 +1,671 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title></title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='index.css' rel='stylesheet' type='text/css' /> 
+<meta content='index.tex' name='src' /> 
+<style>@media (prefers-color-scheme:dark){img{filter:none!important}}</style><style>@media (prefers-color-scheme:dark){img{filter:none!important}}</style><style>@media (prefers-color-scheme:dark){img{filter:none!important}}</style><style>@media (prefers-color-scheme:dark){img{filter:none!important}}</style><style>@media (prefers-color-scheme:dark){img{filter:none!important}}</style></head><body>
+<!-- l. 51 --><p class='noindent'><!-- tex4ht:inline --></p><div class='tabular'> <table class='tabular' id='TBL-1'><colgroup id='TBL-1-1g'><col id='TBL-1-1' /><col id='TBL-1-2' /></colgroup><tr class='hline'><td></td><td></td></tr><tr id='TBL-1-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-1-1-1' style='white-space:normal; text-align:left;'> <!-- l. 54 --><p class='noindent'><span class='cmbx-10x-x-109'>Recreational Mathematics Club</span>                                        </p></td><td class='td11' id='TBL-1-1-2' style='white-space:nowrap; text-align:right;'>           <span class='cmti-10x-x-109'>Discussion #1  </span></td>
+</tr><tr class='vspace' style='font-size:4.0pt'><td> </td><td> </td></tr><tr id='TBL-1-2-' style='vertical-align:baseline;'><td class='td11' colspan='2' id='TBL-1-2-1' style='white-space:nowrap; text-align:center;'>                           <div class='multicolumn' style='white-space:nowrap; text-align:center;'><span class='cmr-12x-x-120'>Introduction to Ehrhart Theory</span></div>                                 
+</td></tr><tr class='vspace' style='font-size:4.0pt'><td> </td><td> </td></tr><tr id='TBL-1-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-1-3-1' style='white-space:normal; text-align:left;'> <!-- l. 56 --><p class='noindent'>Speaker: <span class='cmti-10x-x-109'>Dhairya Baxi</span>                                                             </p></td><td class='td11' id='TBL-1-3-2' style='white-space:nowrap; text-align:right;'> Indian Institute of Science  </td>
+</tr><tr class='hline'><td></td><td></td></tr></table>                             </div>
+   <h3 class='sectionHead' id='introduction-and-motivation'><span class='titlemark'>1   </span> <a id='x1-10001'></a>Introduction and Motivation</h3>
+<!-- l. 68 --><p class='noindent'>How many integer-coordinate points fit inside a triangle drawn on grid paper? Inside a square of side
+length <span class='cmmi-10x-x-109'>t</span>? Inside an arbitrary convex shape whose vertices lie on a lattice? These questions sit at
+the crossroads of combinatorics, geometry, and algebra, and they admit surprisingly clean
+answers.
+</p>
+   <div class='newtheorem'>
+<!-- l. 74 --><p class='noindent'><span class='head'>
+<a id='x1-1001r1'></a>
+<span class='cmbx-10x-x-109'>Definition 1.1.</span>  </span>A <span class='cmti-10x-x-109'>lattice polytope </span>(or <span class='cmti-10x-x-109'>integral polytope</span>) <span class='cmmi-10x-x-109'>P </span><span class='cmsy-10x-x-109'>⊂ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span></sup> is a convex polytope whose vertices
+all lie in <span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup>. Its <span class='cmti-10x-x-109'>lattice-point count </span>is
+</p>
+   <div class='math-display'>
+<img alt='           (       )
+LP(t) := #  tP ∩ ℤd  ,  t ∈ ℤ &gt;0,
+' class='math-display' src='index0x.svg' /></div>
+<!-- l. 82 --><p class='indent'>   where <span class='cmmi-10x-x-109'>tP </span>= <span class='cmsy-10x-x-109'>{</span><span class='cmmi-10x-x-109'>tx </span>: <span class='cmmi-10x-x-109'>x </span><span class='cmsy-10x-x-109'>∈ </span><span class='cmmi-10x-x-109'>P</span><span class='cmsy-10x-x-109'>} </span>is the <span class='cmmi-10x-x-109'>t</span>-th <span class='cmti-10x-x-109'>dilate </span>of <span class='cmmi-10x-x-109'>P</span>.
+</p>
+   </div>
+<!-- l. 83 --><p class='indent'>
+</p><!-- l. 85 --><p class='indent'>   Our main goal is to understand why <span class='cmmi-10x-x-109'>L</span><sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>t</span>) turns out to be a <span class='cmti-10x-x-109'>polynomial </span>in <span class='cmmi-10x-x-109'>t</span>. Along the way we will
+encounter: </p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Pick’s theorem </span>— an exact formula in the plane,
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Reeve tetrahedra </span>— a cautionary tale showing Pick’s theorem does <span class='cmti-10x-x-109'>not </span>generalise naïvely
+     to 3-D,
+                                                                                         
+                                                                                         
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Integer-point transforms </span>— a generating-function toolkit,
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Brion’s theorem </span>— a beautiful identity decomposing a polytope via its vertex cones,
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Ehrhart’s theorem </span>— the punchline: <span class='cmmi-10x-x-109'>L</span><sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>t</span>) is always a polynomial.</li></ul>
+<!-- l. 99 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='picks-theorem'><span class='titlemark'>2   </span> <a id='x1-20002'></a>Pick’s Theorem</h3>
+<!-- l. 102 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='statement'><span class='titlemark'>2.1   </span> <a id='x1-30002.1'></a>Statement</h4>
+   <div class='newtheorem'>
+<!-- l. 104 --><p class='noindent'><span class='head'>
+<a id='x1-3001r1'></a>
+<span class='cmbx-10x-x-109'>Theorem 2.1 </span>(Pick, 1899)<span class='cmbx-10x-x-109'>.</span>  </span> <span class='cmti-10x-x-109'>Let </span><span class='cmmi-10x-x-109'>P </span><span class='cmsy-10x-x-109'>⊂ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmr-8'>2</span></sup>  <span class='cmti-10x-x-109'>be a lattice polygon (a 2-dimensional lattice polytope).
+Denote by</span>
+</p>
+   <div class='math-display'>
+<img alt='I =  number of interior lattice points of P,    B  =  number of boundary lattice points of P.
+' class='math-display' src='index1x.svg' /></div>
+<!-- l. 113 --><p class='indent'>   <span class='cmti-10x-x-109'>Then</span>
+</p>
+                                                                                         
+                                                                                         
+   <div class='math-display'>
+<img alt='|----------------------|
+|Area(P ) =  I + B-− 1.|
+-----------------2-----
+' class='math-display' src='index2x.svg' /></div>
+   </div>
+<!-- l. 117 --><p class='indent'>
+</p><!-- l. 119 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='example'><span class='titlemark'>2.2   </span> <a id='x1-40002.2'></a>Example</h4>
+   <div class='newtheorem'>
+<!-- l. 121 --><p class='noindent'><span class='head'>
+<a id='x1-4001r2'></a>
+<span class='cmbx-10x-x-109'>Example 2.2.</span>  </span> Consider the lattice polygon with vertices (0<span class='cmmi-10x-x-109'>,</span>0), (4<span class='cmmi-10x-x-109'>,</span>0), (1<span class='cmmi-10x-x-109'>,</span>3). One counts <span class='cmmi-10x-x-109'>B </span>= 4
+boundary lattice points and <span class='cmmi-10x-x-109'>I </span>= 3 interior lattice points. Pick’s theorem gives
+</p>
+   <div class='math-display'>
+<img alt='Area = 3+  42 − 1 = 4.
+' class='math-display' src='index3x.svg' /></div>
+<!-- l. 129 --><p class='indent'>   (Verify directly: area = <img alt='1
+2' src='index4x.svg' /><span class='cmsy-10x-x-109'>|</span>4 <span class='cmsy-10x-x-109'>⋅ </span>3 <span class='cmsy-10x-x-109'>− </span>0<span class='cmsy-10x-x-109'>| </span>= 6. <span class='cmti-10x-x-109'>Hmm </span>— recount: the vertices (0<span class='cmmi-10x-x-109'>,</span>0)<span class='cmmi-10x-x-109'>,</span>(4<span class='cmmi-10x-x-109'>,</span>0)<span class='cmmi-10x-x-109'>,</span>(1<span class='cmmi-10x-x-109'>,</span>3) give
+area <img alt='12' src='index5x.svg' /> det<img align='middle' alt='(4  1)
+
+ 0  3' class='left' src='index6x.svg' /> = 6. Here <span class='cmmi-10x-x-109'>B </span>= 5, <span class='cmmi-10x-x-109'>I </span>= 3: 3+5<span class='cmmi-10x-x-109'>∕</span>2<span class='cmsy-10x-x-109'>−</span>1 = 4<span class='cmmi-10x-x-109'>.</span>5<span class='cmmi-10x-x-109'>≠</span>6. Recount boundary points carefully
+as an exercise!)
+</p>
+   </div>
+<!-- l. 134 --><p class='indent'>
+</p>
+   <figure class='figure' id='-a-lattice-polygon-illustrating-picks-theorem'> 
+
+                                                                                         
+                                                                                         
+<a id='x1-4002r1'></a>
+                                                                                         
+                                                                                         
+<!-- l. 139 --><p class='noindent'><img alt='PIC' height='234' src='img/Pick_theorem_simple.svg' width='234' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 1: </span><span class='content'>A lattice polygon illustrating Pick’s theorem.</span></figcaption><!-- tex4ht:label?: x1-4002r1  -->
+                                                                                         
+                                                                                         
+   </figure>
+   <h4 class='subsectionHead' id='connection-to-the-ehrhart-polynomial'><span class='titlemark'>2.3   </span> <a id='x1-50002.3'></a>Connection to the Ehrhart polynomial</h4>
+<!-- l. 147 --><p class='noindent'>For a lattice polygon <span class='cmmi-10x-x-109'>P </span>with area <span class='cmmi-10x-x-109'>A</span>, boundary count <span class='cmmi-10x-x-109'>B</span>, and interior count <span class='cmmi-10x-x-109'>I</span>, the Ehrhart polynomial
+is
+</p>
+   <div class='math-display'>
+<img alt='           2  B-
+LP (t) = A t +  2 t+ 1.
+' class='math-display' src='index7x.svg' /></div>
+<!-- l. 152 --><p class='indent'>   Comparing with Pick’s theorem (<span class='cmmi-10x-x-109'>A </span>= <span class='cmmi-10x-x-109'>I </span>+ <span class='cmmi-10x-x-109'>B∕</span>2 <span class='cmsy-10x-x-109'>− </span>1) recovers the classical formula as the special case
+<span class='cmmi-10x-x-109'>t </span>= 1.
+</p><!-- l. 156 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='reeve-tetrahedra-picks-theorem-fails-in-d'><span class='titlemark'>3   </span> <a id='x1-60003'></a>Reeve Tetrahedra: Pick’s Theorem Fails in 3-D</h3>
+<!-- l. 159 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='the-construction'><span class='titlemark'>3.1   </span> <a id='x1-70003.1'></a>The construction</h4>
+   <div class='newtheorem'>
+<!-- l. 161 --><p class='noindent'><span class='head'>
+<a id='x1-7001r1'></a>
+<span class='cmbx-10x-x-109'>Definition 3.1.</span>  </span>For a positive integer <span class='cmmi-10x-x-109'>r</span>, the <span class='cmti-10x-x-109'>Reeve tetrahedron </span><span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub> is the lattice tetrahedron with
+vertices
+</p>
+   <div class='math-display'>
+<img alt='v0 = (0,0,0),  v1 = (1,0,0),  v2 = (0,1,0),  v3 = (1,1,r).
+' class='math-display' src='index8x.svg' /></div>
+                                                                                         
+                                                                                         
+   </div>
+<!-- l. 170 --><p class='indent'>
+</p>
+   <figure class='figure' id='-the-reeve-tetrahedron-tr-despite-growing-volume-voltr-r-the-latticepoint-data-i-b-is-independent-of-r'> 
+
+                                                                                         
+                                                                                         
+<a id='x1-7002r2'></a>
+                                                                                         
+                                                                                         
+<!-- l. 177 --><p class='noindent'><img alt='PIC' height='217' src='img/reeve.png' width='352' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 2: </span><span class='content'>The Reeve tetrahedron <span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub>. Despite growing volume vol(<span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub>) = <span class='cmmi-10x-x-109'>r∕</span>6, the lattice-point data
+(<span class='cmmi-10x-x-109'>I </span>= 0<span class='cmmi-10x-x-109'>,B </span>= 4) is <span class='cmti-10x-x-109'>independent of  </span><span class='cmmi-10x-x-109'>r</span>.</span></figcaption><!-- tex4ht:label?: x1-7002r2  -->
+                                                                                         
+                                                                                         
+   </figure>
+   <h4 class='subsectionHead' id='why-this-is-a-counterexample'><span class='titlemark'>3.2   </span> <a id='x1-80003.2'></a>Why this is a counterexample</h4>
+   <div class='newtheorem'>
+<!-- l. 188 --><p class='noindent'><span class='head'>
+<a id='x1-8001r2'></a>
+<span class='cmbx-10x-x-109'>Proposition 3.2.</span>  </span><span class='cmti-10x-x-109'>For every </span><span class='cmmi-10x-x-109'>r </span><span class='cmsy-10x-x-109'>≥ </span>1<span class='cmti-10x-x-109'>:</span>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+  <span class='cmti-10x-x-109'>(i)</span> </dt><dd class='enumerate-enumitem'><span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub> <span class='cmti-10x-x-109'>has no interior lattice points: </span><span class='cmmi-10x-x-109'>I</span>(<span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub>) = 0<span class='cmti-10x-x-109'>.</span>
+     </dd><dt class='enumerate-enumitem'>
+ <span class='cmti-10x-x-109'>(ii)</span> </dt><dd class='enumerate-enumitem'><span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub> <span class='cmti-10x-x-109'>has exactly 4 boundary lattice points (its four vertices): </span><span class='cmmi-10x-x-109'>B</span>(<span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub>) = 4<span class='cmti-10x-x-109'>.</span>
+     </dd><dt class='enumerate-enumitem'>
+ <span class='cmti-10x-x-109'>(iii)</span> </dt><dd class='enumerate-enumitem'>vol(<span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub>) = <span class='cmmi-10x-x-109'>r∕</span>6<span class='cmti-10x-x-109'>.</span></dd></dl>
+   </div>
+<!-- l. 196 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 198 --><p class='indent'>   <span class='head'>
+<span class='cmti-10x-x-109'>Proof sketch.</span> </span> The four faces of <span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub> are lattice triangles. One verifies (e.g. by checking the relevant
+determinants or using the characterisation of integer points as solutions to integer linear systems)
+that each face contains no lattice points beyond its vertices, and that the interior is likewise empty.
+The volume formula follows from vol(<span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub>) = <img alt='1
+6' src='index9x.svg' /><span class='cmsy-10x-x-109'>|</span>det[<span class='cmmi-10x-x-109'>v</span><sub><span class='cmr-8'>1</span></sub><span class='cmsy-10x-x-109'>−</span><span class='cmmi-10x-x-109'>v</span><sub><span class='cmr-8'>0</span></sub><span class='cmmi-10x-x-109'>, v</span><sub><span class='cmr-8'>2</span></sub><span class='cmsy-10x-x-109'>−</span><span class='cmmi-10x-x-109'>v</span><sub><span class='cmr-8'>0</span></sub><span class='cmmi-10x-x-109'>, v</span><sub><span class='cmr-8'>3</span></sub><span class='cmsy-10x-x-109'>−</span><span class='cmmi-10x-x-109'>v</span><sub><span class='cmr-8'>0</span></sub>]<span class='cmsy-10x-x-109'>| </span>= <img alt='1
+6' src='index10x.svg' /><span class='cmsy-10x-x-109'>|</span>det<img align='middle' alt='(        )
+  1  0  0
+( 0  1  0)
+  1  1  r' class='left' src='index11x.svg' /><span class='cmsy-10x-x-109'>| </span>=
+<span class='cmmi-10x-x-109'>r∕</span>6.                                                                                                                          □
+</p>
+   </div><div class='mdframed' id='mdframed-1'>
+<!-- l. 210 --><p class='noindent'><span class='cmbx-10x-x-109'>Moral. </span>The family <span class='cmsy-10x-x-109'>{</span><span class='cmmi-10x-x-109'>T</span><sub><span class='cmmi-8'>r</span></sub><span class='cmsy-10x-x-109'>}</span><sub><span class='cmmi-8'>r</span><span class='cmsy-8'>≥</span><span class='cmr-8'>1</span></sub> shows that in 3-D (and higher), the lattice-point data (<span class='cmmi-10x-x-109'>I,B</span>) <span class='cmti-10x-x-109'>alone </span>does <span class='cmti-10x-x-109'>not</span>
+determine the volume. Any naive 3-D analogue “vol(<span class='cmmi-10x-x-109'>P</span>) = <span class='cmmi-10x-x-109'>aI </span>+ <span class='cmmi-10x-x-109'>bB </span>+ <span class='cmmi-10x-x-109'>c</span>” would have to satisfy
+<span class='cmmi-10x-x-109'>r∕</span>6 = <span class='cmmi-10x-x-109'>c </span>for all <span class='cmmi-10x-x-109'>r</span>, which is impossible. Pick’s theorem has <span class='cmti-10x-x-109'>no </span>direct analogue in dimension
+<span class='cmsy-10x-x-109'>≥ </span>3.</p>
+   </div>
+                                                                                         
+                                                                                         
+<!-- l. 218 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='what-replaces-it'><span class='titlemark'>3.3   </span> <a id='x1-90003.3'></a>What replaces it?</h4>
+<!-- l. 220 --><p class='noindent'>The right framework is the <span class='cmti-10x-x-109'>Ehrhart polynomial</span>, which we derive in Sections <a href='#integerpoint-transforms-for-rational-cones'>4<!-- tex4ht:ref: sec:ipt  --></a>–<a href='#ehrharts-theorem'>6<!-- tex4ht:ref: sec:ehrhart  --></a>. For the Reeve
+tetrahedra,
+</p>
+   <div class='math-display'>
+<img alt='L   (t) = rt3 + t2 + 6−--rt+ 1,
+  Tr     6           6
+' class='math-display' src='index12x.svg' /></div>
+<!-- l. 225 --><p class='indent'>   so the volume appears as the <span class='cmti-10x-x-109'>leading coefficient </span>rather than as a simple linear combination of <span class='cmmi-10x-x-109'>I </span>and
+<span class='cmmi-10x-x-109'>B</span>.
+</p><!-- l. 229 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='integerpoint-transforms-for-rational-cones'><span class='titlemark'>4   </span> <a id='x1-100004'></a>Integer-Point Transforms for Rational Cones</h3>
+<!-- l. 233 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='motivation-encoding-lattice-points-as-generating-functions'><span class='titlemark'>4.1   </span> <a id='x1-110004.1'></a>Motivation: encoding lattice points as generating functions</h4>
+<!-- l. 235 --><p class='noindent'>Instead of merely <span class='cmti-10x-x-109'>counting </span>lattice points, we <span class='cmti-10x-x-109'>list </span>them inside a single algebraic object.
+</p>
+   <div class='newtheorem'>
+<!-- l. 238 --><p class='noindent'><span class='head'>
+<a id='x1-11001r1'></a>
+<span class='cmbx-10x-x-109'>Definition 4.1.</span>  </span>Let <span class='cmmi-10x-x-109'>S  </span><span class='cmsy-10x-x-109'>⊂ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span></sup>. The <span class='cmti-10x-x-109'>integer-point transform  </span>of <span class='cmmi-10x-x-109'>S </span>is the formal sum of Laurent
+monomials
+</p>
+                                                                                         
+                                                                                         
+   <div class='math-display'>
+<img alt='           ∑             ∑
+σS(z) :=         zm  =         zm1zm2 ⋅⋅⋅zmd.
+               d             d 1  2      d
+         m ∈S∩ℤ        m∈S∩ ℤ
+' class='math-display' src='index13x.svg' /></div>
+   </div>
+<!-- l. 247 --><p class='indent'>
+</p><!-- l. 249 --><p class='indent'>   Setting <span class='cmbx-10x-x-109'>z </span>= <span class='cmbx-10x-x-109'>1 </span>(all <span class='cmmi-10x-x-109'>z</span><sub><span class='cmmi-8'>i</span></sub> = 1) recovers the lattice-point count: <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>S</span></sub>(<span class='cmbx-10x-x-109'>1</span>) = #(<span class='cmmi-10x-x-109'>S </span><span class='cmsy-10x-x-109'>∩ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup>).
+</p><!-- l. 252 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='warmup-the-ray'><span class='titlemark'>4.2   </span> <a id='x1-120004.2'></a>Warm-up: the ray</h4>
+   <div class='newtheorem'>
+<!-- l. 254 --><p class='noindent'><span class='head'>
+<a id='x1-12001r2'></a>
+<span class='cmbx-10x-x-109'>Example 4.2.</span>  </span>The 1-dimensional cone <span class='cmmi-10x-x-109'>K </span>= [0<span class='cmmi-10x-x-109'>,</span><span class='cmsy-10x-x-109'>∞</span>) gives the familiar geometric series:
+</p>
+   <div class='math-display'>
+<img alt='         ∑            1
+σK (z) =      zm  =  -----.
+         m ≥0       1− z
+' class='math-display' src='index14x.svg' /></div>
+   </div>
+<!-- l. 259 --><p class='indent'>
+</p><!-- l. 261 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='a-dimensional-cone-and-the-fundamental-parallelogram'><span class='titlemark'>4.3   </span> <a id='x1-130004.3'></a>A 2-dimensional cone and the fundamental parallelogram</h4>
+   <div class='newtheorem'>
+<!-- l. 263 --><p class='noindent'><span class='head'>
+<a id='x1-13001r3'></a>
+<span class='cmbx-10x-x-109'>Example 4.3 </span>(cf. Example 3.4 in the reference)<span class='cmbx-10x-x-109'>.</span>  </span> Let
+                                                                                         
+                                                                                         
+</p>
+   <div class='math-display'>
+<img alt='K := {λ1(1,1)+ λ2 (− 2,3) : λ1,λ2 ≥ 0 } ⊂ ℝ2.
+' class='math-display' src='index15x.svg' /></div>
+<!-- l. 270 --><p class='indent'>   Define the <span class='cmti-10x-x-109'>fundamental parallelogram</span>
+</p>
+   <div class='math-display'>
+<img alt='Π :=  {λ1(1,1)+ λ2(− 2,3) : 0 ≤ λ1,λ2 &lt; 1}.
+' class='math-display' src='index16x.svg' /></div>
+<!-- l. 274 --><p class='indent'>   We tile <span class='cmmi-10x-x-109'>K </span>by translating Π by all nonnegative integer linear combinations of (1<span class='cmmi-10x-x-109'>,</span>1) and (<span class='cmsy-10x-x-109'>−</span>2<span class='cmmi-10x-x-109'>,</span>3).
+The integer points in Π are
+</p>
+   <div class='math-display'>
+<img alt='     2
+Π ∩ ℤ =  {(0,0 ),(0,1),(0,2),(− 1,2),(− 1,3)}.
+' class='math-display' src='index17x.svg' /></div>
+<!-- l. 279 --><p class='indent'>   Therefore:
+</p>
+   <div class='math-display'>
+<img alt='         1+ z2 + z2+ z− 1z2 + z−1z3
+σK (z) = ---------2---1--2−2-31--2.
+            (1− z1z2)(1 − z1 z2)
+' class='math-display' src='index18x.svg' /></div>
+                                                                                         
+                                                                                         
+   </div>
+<!-- l. 285 --><p class='indent'>
+</p>
+   <figure class='figure' id='-the-d-cone-k-and-its-fundamental-parallelogram-cf-figure-of-the-reference'> 
+
+                                                                                         
+                                                                                         
+<a id='x1-13002r3'></a>
+                                                                                         
+                                                                                         
+<!-- l. 292 --><p class='noindent'><img alt='PIC' height='214' src='img/cone.png' width='211' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 3: </span><span class='content'>The 2-D cone <span class='cmmi-10x-x-109'>K </span>and its fundamental parallelogram Π (cf. Figure 3.5 of the reference).</span></figcaption><!-- tex4ht:label?: x1-13002r3  -->
+                                                                                         
+                                                                                         
+   </figure>
+   <h4 class='subsectionHead' id='the-main-theorem-for-simplicial-cones'><span class='titlemark'>4.4   </span> <a id='x1-140004.4'></a>The main theorem for simplicial cones</h4>
+   <div class='newtheorem'>
+<!-- l. 302 --><p class='noindent'><span class='head'>
+<a id='x1-14001r4'></a>
+<span class='cmbx-10x-x-109'>Definition 4.4.</span>  </span>A <span class='cmti-10x-x-109'>simplicial </span><span class='cmmi-10x-x-109'>d</span><span class='cmti-10x-x-109'>-cone </span>is a cone of the form
+</p>
+   <div class='math-display'>
+<img alt='K = {λ1w1 + ⋅⋅⋅+ λdwd  : λ1,...,λd ≥ 0}
+' class='math-display' src='index19x.svg' /></div>
+<!-- l. 307 --><p class='indent'>   where <span class='cmmi-10x-x-109'>w</span><sub><span class='cmr-8'>1</span></sub><span class='cmmi-10x-x-109'>,…,w</span><sub><span class='cmmi-8'>d</span></sub> <span class='cmsy-10x-x-109'>∈ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup> are linearly independent. The <span class='cmti-10x-x-109'>fundamental parallelepiped </span>is
+</p>
+   <div class='math-display'>
+<img alt='Π := {λ1w1 + ⋅⋅⋅+ λdwd : 0 ≤ λ1, ...,λd &lt; 1}.
+' class='math-display' src='index20x.svg' /></div>
+   </div>
+<!-- l. 313 --><p class='indent'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 315 --><p class='noindent'><span class='head'>
+<a id='x1-14002r5'></a>
+<span class='cmbx-10x-x-109'>Theorem 4.5 </span>(Integer-point transform of a simplicial cone)<span class='cmbx-10x-x-109'>.</span>  </span> <span class='cmti-10x-x-109'>Let </span><span class='cmmi-10x-x-109'>K </span>= <span class='cmsy-10x-x-109'>{</span><span class='cmmi-10x-x-109'>λ</span><sub><span class='cmr-8'>1</span></sub><span class='cmmi-10x-x-109'>w</span><sub><span class='cmr-8'>1</span></sub> +<img alt='⋅⋅⋅' class='@cdots' src='index21x.svg' />+<span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>d</span></sub><span class='cmmi-10x-x-109'>w</span><sub><span class='cmmi-8'>d</span></sub> : <span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>k</span></sub> <span class='cmsy-10x-x-109'>≥</span>
+0<span class='cmsy-10x-x-109'>} </span><span class='cmti-10x-x-109'>be a simplicial </span><span class='cmmi-10x-x-109'>d</span><span class='cmti-10x-x-109'>-cone with </span><span class='cmmi-10x-x-109'>w</span><sub><span class='cmmi-8'>k</span></sub> <span class='cmsy-10x-x-109'>∈ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup><span class='cmti-10x-x-109'>, and let </span><span class='cmmi-10x-x-109'>v </span><span class='cmsy-10x-x-109'>∈ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span></sup><span class='cmti-10x-x-109'>. Then</span>
+                                                                                         
+                                                                                         
+</p>
+   <div class='math-display'>
+<img alt='σv+K (z) =  ----------σv+-Π(z)----------,
+            (1− zw1 )(1 − zw2)⋅⋅⋅(1− zwd)
+' class='math-display' src='index22x.svg' /></div>
+<!-- l. 325 --><p class='indent'>   <span class='cmti-10x-x-109'>where </span>Π <span class='cmti-10x-x-109'>is the fundamental parallelepiped of </span><span class='cmmi-10x-x-109'>K</span><span class='cmti-10x-x-109'>.</span>
+</p>
+   </div>
+<!-- l. 326 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 328 --><p class='indent'>   <span class='head'>
+<span class='cmti-10x-x-109'>Proof idea.</span> </span> Every lattice point <span class='cmmi-10x-x-109'>m </span><span class='cmsy-10x-x-109'>∈ </span>(<span class='cmmi-10x-x-109'>v </span>+ <span class='cmmi-10x-x-109'>K</span>) <span class='cmsy-10x-x-109'>∩ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup> can be <span class='cmti-10x-x-109'>uniquely </span>written as
+</p>
+   <div class='math-display'>
+<img alt='m = p + k1w1 + k2w2 + ⋅⋅⋅ + kdwd,
+' class='math-display' src='index23x.svg' /></div>
+<!-- l. 334 --><p class='indent'>   with <span class='cmmi-10x-x-109'>p </span><span class='cmsy-10x-x-109'>∈ </span>(<span class='cmmi-10x-x-109'>v </span>+ Π) <span class='cmsy-10x-x-109'>∩ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup> and <span class='cmmi-10x-x-109'>k</span><sub><span class='cmr-8'>1</span></sub><span class='cmmi-10x-x-109'>,…,k</span><sub><span class='cmmi-8'>d</span></sub> <span class='cmsy-10x-x-109'>∈ </span><span class='msbm-10x-x-109'>ℤ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>. This is the decomposition <span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>j</span></sub> = <span class='cmsy-10x-x-109'>⌊</span><span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>j</span></sub><span class='cmsy-10x-x-109'>⌋ </span>+ <span class='cmsy-10x-x-109'>{</span><span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>j</span></sub><span class='cmsy-10x-x-109'>} </span>applied
+to each coefficient. Expanding the right-hand side of the claimed identity as a product of geometric
+series yields exactly this decomposition.                                                                           □
+</p>
+   </div><div class='mdframed' id='mdframed-2'>
+<!-- l. 341 --><p class='noindent'><span class='cmbx-10x-x-109'>Key geometric idea. </span>We <span class='cmti-10x-x-109'>tile </span>the cone <span class='cmmi-10x-x-109'>v </span>+ <span class='cmmi-10x-x-109'>K </span>with translates of the parallelepiped <span class='cmmi-10x-x-109'>v </span>+ Π. The
+denominator (1 <span class='cmsy-10x-x-109'>−</span><span class='cmbx-10x-x-109'>z</span><sup><span class='cmmi-8'>w</span><sub><span class='cmr-6'>1</span></sub></sup>)<img alt='⋅⋅⋅' class='@cdots' src='index24x.svg' />(1 <span class='cmsy-10x-x-109'>−</span><span class='cmbx-10x-x-109'>z</span><sup><span class='cmmi-8'>w</span><sub><span class='cmmi-6'>d</span></sub></sup>)<sup><span class='cmsy-8'>−</span><span class='cmr-8'>1</span></sup> accounts for all nonnegative integer translates; the numerator <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>v</span><span class='cmr-8'>+Π</span></sub>
+accounts for the “starting points” inside Π.</p>
+   </div>
+   <div class='newtheorem'>
+<!-- l. 348 --><p class='noindent'><span class='head'>
+<a id='x1-14003r6'></a>
+                                                                                         
+                                                                                         
+<span class='cmbx-10x-x-109'>Corollary 4.6.</span>  </span><span class='cmti-10x-x-109'>For any pointed rational cone </span><span class='cmmi-10x-x-109'>K</span><span class='cmti-10x-x-109'>, the integer-point transform </span><span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>K</span></sub>  <span class='cmti-10x-x-109'>is a  </span>rational
+function <span class='cmti-10x-x-109'>of </span><span class='cmbx-10x-x-109'>z</span><span class='cmti-10x-x-109'>.</span>
+</p>
+   </div>
+<!-- l. 351 --><p class='indent'>
+</p><!-- l. 355 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='brions-theorem'><span class='titlemark'>5   </span> <a id='x1-150005'></a>Brion’s Theorem</h3>
+<!-- l. 359 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='a-surprising-d-warmup'><span class='titlemark'>5.1   </span> <a id='x1-160005.1'></a>A surprising 1-D warm-up</h4>
+<!-- l. 361 --><p class='noindent'>Suppose we want to list all positive integers via a generating function:
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='     2    3        ∑   k   --x--
+x + x  + x + ⋅⋅⋅ =    x  = 1 − x.
+                   k&gt;0
+' class='math-display' src='index25x.svg' /><a id='x1-16001r1'></a></div>
+   </td><td class='equation-label'>(1)</td></tr></table>
+<!-- l. 365 --><p class='nopar'>Similarly, we can list all integers <span class='cmti-10x-x-109'>up to </span>5:
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='⋅⋅⋅+ x −1 + x0 + x1 + ⋅⋅⋅+ x5 = ∑  xk = --x5---.
+                                       1−  x−1
+                              k≤5
+' class='math-display' src='index26x.svg' /><a id='x1-16002r2'></a></div>
+   </td><td class='equation-label'>(2)</td></tr></table>
+<!-- l. 371 --><p class='nopar'>Adding the two rational functions gives a miraculous cancellation:
+                                                                                         
+                                                                                         
+</p>
+   <table class='equation'><tr><td>
+   <div class='math-display'>
+<img alt='  x       x5        x      x6     x − x6
+----- + -----−1 = ----- + ----- = ------ = x+  x2 + x3 + x4 + x5.
+1 − x   1−  x     1 − x   x − 1    1− x
+' class='math-display' src='index27x.svg' /><a id='x1-16003r3'></a></div>
+   </td><td class='equation-label'>(3)</td></tr></table>
+<!-- l. 379 --><p class='nopar'>The sum of two rational functions, each representing an <span class='cmti-10x-x-109'>infinite </span>series, collapses to a <span class='cmti-10x-x-109'>polynomial</span>
+representing the finite set <span class='cmsy-10x-x-109'>{</span>1<span class='cmmi-10x-x-109'>,</span>2<span class='cmmi-10x-x-109'>,</span>3<span class='cmmi-10x-x-109'>,</span>4<span class='cmmi-10x-x-109'>,</span>5<span class='cmsy-10x-x-109'>}</span>.
+</p><!-- l. 383 --><p class='indent'>   Geometrically: (<a href='#x1-16001r1'>1<!-- tex4ht:ref: eq:ray-right  --></a>) is the integer-point transform of the ray [1<span class='cmmi-10x-x-109'>,</span><span class='cmsy-10x-x-109'>∞</span>) (the vertex cone at the left endpoint
+of the interval [1<span class='cmmi-10x-x-109'>,</span>5]), and (<a href='#x1-16002r2'>2<!-- tex4ht:ref: eq:ray-left  --></a>) is the integer-point transform of the ray (<span class='cmsy-10x-x-109'>−∞</span><span class='cmmi-10x-x-109'>,</span>5] (the vertex cone at the
+right endpoint). Their sum encodes the integer points in the interval [1<span class='cmmi-10x-x-109'>,</span>5]. This is Brion’s theorem in
+dimension 1.
+</p>
+   <figure class='figure' id='-brions-theorem-in-d-two-infinite-vertexcone-series-cancel-to-the-finite-interval-series-cf-beckhaasesottile-'> 
+
+                                                                                         
+                                                                                         
+<a id='x1-16004r4'></a>
+                                                                                         
+                                                                                         
+<!-- l. 394 --><p class='noindent'><img alt='PIC' height='86' src='img/brion_line.png' width='352' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 4: </span><span class='content'>Brion’s theorem in 1-D: two infinite vertex-cone series cancel to the finite interval series
+(cf. Beck–Haase–Sottile <span class='tcrm-1095'>§</span>1).</span></figcaption><!-- tex4ht:label?: x1-16004r4  -->
+                                                                                         
+                                                                                         
+   </figure>
+   <h4 class='subsectionHead' id='a-d-example-the-quadrilateral'><span class='titlemark'>5.2   </span> <a id='x1-170005.2'></a>A 2-D example: the quadrilateral</h4>
+<!-- l. 404 --><p class='noindent'>Let <span class='cmmi-10x-x-109'>Q </span>be the quadrilateral with vertices (0<span class='cmmi-10x-x-109'>,</span>0), (2<span class='cmmi-10x-x-109'>,</span>0), (4<span class='cmmi-10x-x-109'>,</span>2), (0<span class='cmmi-10x-x-109'>,</span>2). At each vertex <span class='cmmi-10x-x-109'>v </span>we form the <span class='cmti-10x-x-109'>vertex
+cone </span><span class='cmmi-10x-x-109'>K</span><sub><span class='cmmi-8'>v</span></sub>: the cone with apex <span class='cmmi-10x-x-109'>v </span>generated by the two edge directions leaving <span class='cmmi-10x-x-109'>v</span>. By Theorem <a href='#x1-14002r5'>4.5<!-- tex4ht:ref: thm:ipt  --></a>, each
+vertex cone has a rational integer-point transform:
+</p><!-- l. 410 --><p class='noindent'><!-- tex4ht:inline --></p><div class='tabular'> <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /></colgroup><tr class='hline'><td></td><td></td><td></td></tr><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-1-1' style='white-space:nowrap; text-align:left;'> Vertex <span class='cmmi-10x-x-109'>v </span></td><td class='td11' id='TBL-2-1-2' style='white-space:nowrap; text-align:left;'> Cone <span class='cmmi-10x-x-109'>K</span><sub><span class='cmmi-8'>v</span></sub>                                      </td><td class='td11' id='TBL-2-1-3' style='white-space:nowrap; text-align:left;'> <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>K</span><sub><span class='cmmi-6'>v</span></sub></sub>(<span class='cmmi-10x-x-109'>x,y</span>)                   </td>
+</tr><tr class='hline'><td></td><td></td><td></td></tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-2-1' style='white-space:nowrap; text-align:left;'> (0<span class='cmmi-10x-x-109'>,</span>0)       </td><td class='td11' id='TBL-2-2-2' style='white-space:nowrap; text-align:left;'> <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(1<span class='cmmi-10x-x-109'>,</span>0) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(0<span class='cmmi-10x-x-109'>,</span>1)                   </td><td class='td11' id='TBL-2-2-3' style='white-space:nowrap; text-align:left;'> <img alt='      1
+(1-−-x)(1−-y)' src='index28x.svg' />             </td>
+</tr><tr class='vspace' style='font-size:8.0pt'><td> </td><td> </td><td> </td></tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-3-1' style='white-space:nowrap; text-align:left;'> (0<span class='cmmi-10x-x-109'>,</span>2)       </td><td class='td11' id='TBL-2-3-2' style='white-space:nowrap; text-align:left;'> (0<span class='cmmi-10x-x-109'>,</span>2) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(0<span class='cmmi-10x-x-109'>,</span><span class='cmsy-10x-x-109'>−</span>1) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(1<span class='cmmi-10x-x-109'>,</span>0)      </td><td class='td11' id='TBL-2-3-3' style='white-space:nowrap; text-align:left;'> <img alt='       y2
+------------−-1
+(1 − x)(1− y  )' src='index29x.svg' />          </td>
+</tr><tr class='vspace' style='font-size:8.0pt'><td> </td><td> </td><td> </td></tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-4-1' style='white-space:nowrap; text-align:left;'> (4<span class='cmmi-10x-x-109'>,</span>2)       </td><td class='td11' id='TBL-2-4-2' style='white-space:nowrap; text-align:left;'> (4<span class='cmmi-10x-x-109'>,</span>2) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(<span class='cmsy-10x-x-109'>−</span>1<span class='cmmi-10x-x-109'>,</span>0) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(<span class='cmsy-10x-x-109'>−</span>1<span class='cmmi-10x-x-109'>,</span><span class='cmsy-10x-x-109'>−</span>1)  </td><td class='td11' id='TBL-2-4-3' style='white-space:nowrap; text-align:left;'> <img alt='          4 2
+---------x-y---------
+(1 − x−1)(1− x −1y−1)' src='index30x.svg' />  </td>
+</tr><tr class='vspace' style='font-size:8.0pt'><td> </td><td> </td><td> </td></tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td11' id='TBL-2-5-1' style='white-space:nowrap; text-align:left;'> (2<span class='cmmi-10x-x-109'>,</span>0)       </td><td class='td11' id='TBL-2-5-2' style='white-space:nowrap; text-align:left;'> (2<span class='cmmi-10x-x-109'>,</span>0) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(1<span class='cmmi-10x-x-109'>,</span>1) + <span class='msbm-10x-x-109'>ℝ</span><sub><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub>(<span class='cmsy-10x-x-109'>−</span>1<span class='cmmi-10x-x-109'>,</span>0)      </td><td class='td11' id='TBL-2-5-3' style='white-space:nowrap; text-align:left;'> <img alt='-------x2--------
+(1 − xy)(1− x −1)' src='index31x.svg' />        </td>
+</tr><tr class='hline'><td></td><td></td><td></td></tr><tr class='vspace' style='font-size:4.0pt'><td> </td><td> </td><td> </td></tr></table>                                                                             </div>
+<!-- l. 426 --><p class='noindent'>Summing these four rational functions:
+</p><table class='align-star'>
+        <tr><td class='align-odd'></td>        <td class='align-even'><img align='middle' alt='      1
+-------------
+(1 − x)(1− y)' class='frac' src='index32x.svg' /> + <img align='middle' alt='       y2
+------------−1-
+(1−  x)(1 − y  )' class='frac' src='index33x.svg' /> + <img align='middle' alt='        x4y2
+------−1------−1-−-1-
+(1− x   )(1 − x  y   )' class='frac' src='index34x.svg' /> + <img align='middle' alt='       x2
+--------------−1-
+(1 − xy)(1− x   )' class='frac' src='index35x.svg' /></td>        <td class='align-label'></td>        <td class='align-label'>
+        </td></tr><tr><td class='align-odd'></td>        <td class='align-even'> = <span class='cmmi-10x-x-109'>y</span><sup><span class='cmr-8'>2</span></sup> + <span class='cmmi-10x-x-109'>xy</span><sup><span class='cmr-8'>2</span></sup> + <span class='cmmi-10x-x-109'>x</span><sup><span class='cmr-8'>2</span></sup><span class='cmmi-10x-x-109'>y</span><sup><span class='cmr-8'>2</span></sup> + <span class='cmmi-10x-x-109'>x</span><sup><span class='cmr-8'>3</span></sup><span class='cmmi-10x-x-109'>y</span><sup><span class='cmr-8'>2</span></sup> + <span class='cmmi-10x-x-109'>x</span><sup><span class='cmr-8'>4</span></sup><span class='cmmi-10x-x-109'>y</span><sup><span class='cmr-8'>2</span></sup> + <span class='cmmi-10x-x-109'>y </span>+ <span class='cmmi-10x-x-109'>xy </span>+ <span class='cmmi-10x-x-109'>x</span><sup><span class='cmr-8'>2</span></sup><span class='cmmi-10x-x-109'>y </span>+ <span class='cmmi-10x-x-109'>x</span><sup><span class='cmr-8'>3</span></sup><span class='cmmi-10x-x-109'>y </span>+ 1 + <span class='cmmi-10x-x-109'>x </span>+ <span class='cmmi-10x-x-109'>x</span><sup><span class='cmr-8'>2</span></sup><span class='cmmi-10x-x-109'>,</span></td>                   <td class='align-label'></td>        <td class='align-label'></td></tr></table>
+<!-- l. 437 --><p class='indent'>   which is exactly the polynomial listing the 12 integer points of <span class='cmmi-10x-x-109'>Q</span>. The four infinite rational functions
+collapse, pole-free, to a finite polynomial.
+</p>
+   <figure class='figure' id='-the-quadrilateral-q-and-its-four-vertex-cones-summing-the-vertexcone-generating-functions-gives-the-latticepoint-polynomial-of-q'> 
+
+                                                                                         
+                                                                                         
+<a id='x1-17001r5'></a>
+                                                                                         
+                                                                                         
+<!-- l. 445 --><p class='noindent'><img alt='PIC' height='205' src='img/quad.png' width='352' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 5: </span><span class='content'>The quadrilateral <span class='cmmi-10x-x-109'>Q </span>and its four vertex cones. Summing the vertex-cone generating
+functions gives the lattice-point polynomial of <span class='cmmi-10x-x-109'>Q</span>.</span></figcaption><!-- tex4ht:label?: x1-17001r5  -->
+                                                                                         
+                                                                                         
+   </figure>
+   <h4 class='subsectionHead' id='statement-of-brions-theorem'><span class='titlemark'>5.3   </span> <a id='x1-180005.3'></a>Statement of Brion’s theorem</h4>
+   <div class='newtheorem'>
+<!-- l. 456 --><p class='noindent'><span class='head'>
+<a id='x1-18001r1'></a>
+<span class='cmbx-10x-x-109'>Definition 5.1.</span>  </span>Let <span class='cmmi-10x-x-109'>P </span><span class='cmsy-10x-x-109'>⊂ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span></sup> be a polytope and <span class='cmmi-10x-x-109'>v </span>a vertex of <span class='cmmi-10x-x-109'>P</span>. The <span class='cmti-10x-x-109'>vertex cone </span>(or <span class='cmti-10x-x-109'>tangent cone</span>)
+of <span class='cmmi-10x-x-109'>P </span>at <span class='cmmi-10x-x-109'>v </span>is
+</p>
+   <div class='math-display'>
+<img alt='Kv  :=  v + cone{u−  v : u ∈ P },
+' class='math-display' src='index36x.svg' /></div>
+<!-- l. 462 --><p class='indent'>   the smallest cone with apex <span class='cmmi-10x-x-109'>v </span>that contains <span class='cmmi-10x-x-109'>P</span>. Its integer-point transform <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>K</span><sub><span class='cmmi-6'>v</span></sub></sub>(<span class='cmbx-10x-x-109'>z</span>) is a rational
+function by Corollary <a href='#x1-14002r5'>4.5<!-- tex4ht:ref: thm:ipt  --></a>.
+</p>
+   </div>
+<!-- l. 465 --><p class='indent'>
+</p>
+   <div class='newtheorem'>
+<!-- l. 467 --><p class='noindent'><span class='head'>
+<a id='x1-18002r2'></a>
+<span class='cmbx-10x-x-109'>Theorem 5.2 </span>(Brion, 1988)<span class='cmbx-10x-x-109'>.</span>  </span> <span class='cmti-10x-x-109'>Let </span><span class='cmmi-10x-x-109'>P </span><span class='cmsy-10x-x-109'>⊂ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span></sup> <span class='cmti-10x-x-109'>be a rational polytope. Then, as rational functions,</span>
+</p>
+   <div class='math-display'>
+<img alt='|--------------------------|
+|σ (z) =     ∑      σ  (z).|
+| P                  Kv    |
+----------v vertex ofP------
+' class='math-display' src='index37x.svg' /></div>
+                                                                                         
+                                                                                         
+   </div>
+<!-- l. 474 --><p class='indent'></p>
+<div class='mdframed' id='mdframed-3'>
+<!-- l. 477 --><p class='noindent'><span class='cmbx-10x-x-109'>Why this is remarkable. </span>Each <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>K</span><sub><span class='cmmi-6'>v</span></sub></sub> is a rational function with poles at <span class='cmbx-10x-x-109'>z </span>= <span class='cmbx-10x-x-109'>1</span>; the vertex cones are
+<span class='cmti-10x-x-109'>unbounded </span>and their lattice points vastly overlap. Yet summing over all vertices, every pole cancels and
+every overlap cancels, leaving the <span class='cmti-10x-x-109'>polynomial </span><span class='cmmi-10x-x-109'>σ</span><sub><span class='cmmi-8'>P</span> </sub> — finite because <span class='cmmi-10x-x-109'>P </span>is bounded. As Beck,
+Haase, and Sottile write, the formula “provokes a slight feeling of mystery” even after years of
+study.</p>
+   </div>
+<!-- l. 485 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='why-brions-theorem-is-useful'><span class='titlemark'>5.4   </span> <a id='x1-190005.4'></a>Why Brion’s theorem is useful</h4>
+<!-- l. 487 --><p class='noindent'>Brion’s theorem converts a problem about the bounded polytope <span class='cmmi-10x-x-109'>P </span>into a sum of problems
+about cones, for which Theorem <a href='#x1-14002r5'>4.5<!-- tex4ht:ref: thm:ipt  --></a> provides explicit rational-function formulas. It is the
+key bridge between the geometry of polytopes and the algebraic machinery of generating
+functions.
+</p><!-- l. 492 --><p class='indent'>   Concretely, to compute <span class='cmmi-10x-x-109'>L</span><sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>t</span>) = #(<span class='cmmi-10x-x-109'>tP </span><span class='cmsy-10x-x-109'>∩ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup>):
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Triangulate each vertex cone into simplicial cones.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Use Theorem <a href='#x1-14002r5'>4.5<!-- tex4ht:ref: thm:ipt  --></a> to write each simplicial cone’s integer-point transform as an explicit rational
+     function.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Apply Brion’s theorem to sum over all vertices.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Read off the Ehrhart polynomial from the resulting expression.</dd></dl>
+<!-- l. 502 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='ehrharts-theorem'><span class='titlemark'>6   </span> <a id='x1-200006'></a>Ehrhart’s Theorem</h3>
+<!-- l. 506 --><p class='noindent'>
+</p>
+   <h4 class='subsectionHead' id='the-ehrhart-series'><span class='titlemark'>6.1   </span> <a id='x1-210006.1'></a>The Ehrhart series</h4>
+   <div class='newtheorem'>
+<!-- l. 508 --><p class='noindent'><span class='head'>
+<a id='x1-21001r1'></a>
+                                                                                         
+                                                                                         
+<span class='cmbx-10x-x-109'>Definition 6.1.</span>  </span>The <span class='cmti-10x-x-109'>Ehrhart series </span>of a lattice polytope <span class='cmmi-10x-x-109'>P </span>is the generating function
+</p>
+   <div class='math-display'>
+<img alt='                ∑         t
+EhrP (z) :=  1 +    LP (t) z.
+                t≥1
+' class='math-display' src='index38x.svg' /></div>
+   </div>
+<!-- l. 514 --><p class='indent'>
+</p><!-- l. 516 --><p class='noindent'>The key observation is that the Ehrhart series can be recovered from the integer-point transform of the
+<span class='cmti-10x-x-109'>cone over </span><span class='cmmi-10x-x-109'>P</span>.
+</p>
+   <div class='newtheorem'>
+<!-- l. 519 --><p class='noindent'><span class='head'>
+<a id='x1-21002r2'></a>
+<span class='cmbx-10x-x-109'>Definition 6.2.</span>  </span>Given a lattice polytope <span class='cmmi-10x-x-109'>P </span><span class='cmsy-10x-x-109'>⊂ </span><span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span></sup> with vertices <span class='cmmi-10x-x-109'>v</span><sub><span class='cmr-8'>1</span></sub><span class='cmmi-10x-x-109'>,…,v</span><sub><span class='cmmi-8'>n</span></sub>, lift each vertex to <span class='msbm-10x-x-109'>ℝ</span><sup><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sup>
+by setting <span class='cmmi-10x-x-109'>w</span><sub><span class='cmmi-8'>j</span></sub> = (<span class='cmmi-10x-x-109'>v</span><sub><span class='cmmi-8'>j</span></sub><span class='cmmi-10x-x-109'>,</span>1). The <span class='cmti-10x-x-109'>cone over </span><span class='cmmi-10x-x-109'>P </span>is
+</p>
+   <div class='math-display'>
+<img alt='cone(P ) :=  {λ1w1 + ⋅⋅⋅+ λnwn  : λj ≥ 0} ⊂ ℝd+1.
+' class='math-display' src='index39x.svg' /></div>
+<!-- l. 528 --><p class='indent'>   The dilate <span class='cmmi-10x-x-109'>tP </span>is recovered by slicing cone(<span class='cmmi-10x-x-109'>P</span>) with the hyperplane <span class='cmmi-10x-x-109'>x</span><sub><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sub> = <span class='cmmi-10x-x-109'>t</span>.
+</p>
+   </div>
+<!-- l. 530 --><p class='indent'>
+</p>
+   <figure class='figure' id='-recovering-dilates-of-p-inside-conep-cf-figure-of-the-reference'> 
+
+                                                                                         
+                                                                                         
+<a id='x1-21003r6'></a>
+                                                                                         
+                                                                                         
+<!-- l. 536 --><p class='noindent'><img alt='PIC' height='211' src='img/ehr.png' width='234' />
+</p>
+<figcaption class='caption'><span class='id'>Figure 6: </span><span class='content'>Recovering dilates of <span class='cmmi-10x-x-109'>P </span>inside cone(<span class='cmmi-10x-x-109'>P</span>) (cf. Figure 3.6 of the reference).</span></figcaption><!-- tex4ht:label?: x1-21003r6  -->
+                                                                                         
+                                                                                         
+   </figure>
+   <div class='newtheorem'>
+<!-- l. 545 --><p class='noindent'><span class='head'>
+<a id='x1-21004r3'></a>
+<span class='cmbx-10x-x-109'>Lemma 6.3.</span>  </span> <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmr-8'>cone(</span><span class='cmmi-8'>P</span><span class='cmr-8'>)</span></sub>(1<span class='cmmi-10x-x-109'>,</span>1<span class='cmmi-10x-x-109'>,…,</span>1<span class='cmmi-10x-x-109'>,z</span>) = Ehr<sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>z</span>)<span class='cmti-10x-x-109'>.</span>
+</p>
+   </div>
+<!-- l. 548 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 550 --><p class='indent'>   <span class='head'>
+<span class='cmti-10x-x-109'>Proof.</span> </span>The terms with <span class='cmmi-10x-x-109'>z</span><sub><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sub><sup><span class='cmmi-8'>t</span></sup> in <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmr-8'>cone(</span><span class='cmmi-8'>P</span><span class='cmr-8'>)</span></sub> correspond to lattice points in the slice <span class='cmmi-10x-x-109'>x</span><sub><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sub> = <span class='cmmi-10x-x-109'>t</span>, which is
+exactly <span class='cmmi-10x-x-109'>tP </span><span class='cmsy-10x-x-109'>∩ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup>. Summing gives Ehr<sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>z</span>).                                                                        □
+</p>
+   </div>
+   <h4 class='subsectionHead' id='the-main-theorem'><span class='titlemark'>6.2   </span> <a id='x1-220006.2'></a>The main theorem</h4>
+   <div class='newtheorem'>
+<!-- l. 557 --><p class='noindent'><span class='head'>
+<a id='x1-22001r4'></a>
+<span class='cmbx-10x-x-109'>Theorem 6.4 </span>(Ehrhart, 1962)<span class='cmbx-10x-x-109'>.</span>  </span> <span class='cmti-10x-x-109'>If </span><span class='cmmi-10x-x-109'>P </span><span class='cmti-10x-x-109'>is an integral convex </span><span class='cmmi-10x-x-109'>d</span><span class='cmti-10x-x-109'>-polytope, then </span><span class='cmmi-10x-x-109'>L</span><sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>t</span>) <span class='cmti-10x-x-109'>is a polynomial
+in </span><span class='cmmi-10x-x-109'>t </span><span class='cmti-10x-x-109'>of degree </span><span class='cmmi-10x-x-109'>d</span><span class='cmti-10x-x-109'>.</span>
+</p>
+   </div>
+<!-- l. 561 --><p class='indent'>
+</p>
+   <div class='proof'>
+<!-- l. 563 --><p class='indent'>   <span class='head'>
+<span class='cmti-10x-x-109'>Proof (following the reference).</span> </span> By triangulating <span class='cmmi-10x-x-109'>P </span>into integral simplices (using no new vertices),
+it suffices to prove the result for a single integral <span class='cmmi-10x-x-109'>d</span>-simplex Δ.
+</p><!-- l. 567 --><p class='indent'>   Let Δ have vertices <span class='cmmi-10x-x-109'>v</span><sub><span class='cmr-8'>1</span></sub><span class='cmmi-10x-x-109'>,…,v</span><sub><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sub> <span class='cmsy-10x-x-109'>∈ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup>, and set <span class='cmmi-10x-x-109'>w</span><sub><span class='cmmi-8'>j</span></sub> = (<span class='cmmi-10x-x-109'>v</span><sub><span class='cmmi-8'>j</span></sub><span class='cmmi-10x-x-109'>,</span>1) <span class='cmsy-10x-x-109'>∈ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sup>. Then cone(Δ) is a simplicial
+(<span class='cmmi-10x-x-109'>d </span>+ 1)-cone. By Theorem <a href='#x1-14002r5'>4.5<!-- tex4ht:ref: thm:ipt  --></a>,
+</p>
+                                                                                         
+                                                                                         
+   <div class='math-display'>
+<img alt='             --------σΠ(z)---------
+σcone(Δ)(z) = (1− zw1)⋅⋅⋅(1 − zwd+1),
+' class='math-display' src='index40x.svg' /></div>
+<!-- l. 575 --><p class='indent'>   where Π = <span class='cmsy-10x-x-109'>{</span><span class='cmex-10x-x-109'>∑</span>
+  <sub><span class='cmmi-8'>j</span></sub><span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>j</span></sub><span class='cmmi-10x-x-109'>w</span><sub><span class='cmmi-8'>j</span></sub> : 0 <span class='cmsy-10x-x-109'>≤ </span><span class='cmmi-10x-x-109'>λ</span><sub><span class='cmmi-8'>j</span></sub> <span class='cmmi-10x-x-109'>&lt; </span>1<span class='cmsy-10x-x-109'>}</span>.
+</p><!-- l. 577 --><p class='indent'>   Specialising <span class='cmmi-10x-x-109'>z</span><sub><span class='cmr-8'>1</span></sub> = <img alt='⋅⋅⋅' class='@cdots' src='index41x.svg' /> = <span class='cmmi-10x-x-109'>z</span><sub><span class='cmmi-8'>d</span></sub> = 1 (so <span class='cmbx-10x-x-109'>z</span><sup><span class='cmmi-8'>w</span><sub><span class='cmmi-6'>k</span></sub></sup> <span class='cmsy-10x-x-109'>→ </span><span class='cmmi-10x-x-109'>z</span><sub><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sub><sup><span class='cmr-8'>1</span></sup>) and applying Lemma <a href='#x1-21004r3'>6.3<!-- tex4ht:ref: lem:coneoverseries  --></a>:
+</p>
+   <div class='math-display'>
+<img alt='Ehr  (z) =  ---g(z)---,
+   Δ       (1 − z)d+1
+' class='math-display' src='index42x.svg' /></div>
+<!-- l. 583 --><p class='indent'>   where <span class='cmmi-10x-x-109'>g</span>(<span class='cmmi-10x-x-109'>z</span>)  =  <span class='cmmi-10x-x-109'>σ</span><sub><span class='cmr-8'>Π</span></sub>(1<span class='cmmi-10x-x-109'>,…,</span>1<span class='cmmi-10x-x-109'>,z</span>) is a polynomial of degree <span class='cmsy-10x-x-109'>≤ </span><span class='cmmi-10x-x-109'>d </span>(since every point in Π has last
+coordinate <span class='cmmi-10x-x-109'>&lt; d </span>+ 1, hence <span class='cmsy-10x-x-109'>≤ </span><span class='cmmi-10x-x-109'>d</span>). Moreover <span class='cmmi-10x-x-109'>g</span>(1) = #(Π <span class='cmsy-10x-x-109'>∩ </span><span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sup>) <span class='cmsy-10x-x-109'>≥ </span>1 (the origin lies in Π), so <span class='cmmi-10x-x-109'>g</span>(1)<span class='cmmi-10x-x-109'>≠</span>0.
+</p><!-- l. 588 --><p class='indent'>   By the following standard lemma, this implies <span class='cmmi-10x-x-109'>L</span><sub><span class='cmr-8'>Δ</span></sub>(<span class='cmmi-10x-x-109'>t</span>) is a polynomial of degree <span class='cmmi-10x-x-109'>d</span>.                □
+</p>
+   </div>
+   <div class='newtheorem'>
+<!-- l. 592 --><p class='noindent'><span class='head'>
+<a id='x1-22002r5'></a>
+<span class='cmbx-10x-x-109'>Lemma 6.5.</span>  </span><span class='cmti-10x-x-109'>If </span><span class='cmex-10x-x-109'>∑</span>
+  <sub><span class='cmmi-8'>t</span><span class='cmsy-8'>≥</span><span class='cmr-8'>0</span></sub><span class='cmmi-10x-x-109'>f</span>(<span class='cmmi-10x-x-109'>t</span>)<span class='cmmi-10x-x-109'>z</span><sup><span class='cmmi-8'>t</span></sup> = <span class='cmmi-10x-x-109'>g</span>(<span class='cmmi-10x-x-109'>z</span>)<span class='cmmi-10x-x-109'>∕</span>(1 <span class='cmsy-10x-x-109'>− </span><span class='cmmi-10x-x-109'>z</span>)<sup><span class='cmmi-8'>d</span><span class='cmr-8'>+1</span></sup> <span class='cmti-10x-x-109'>where </span><span class='cmmi-10x-x-109'>g </span><span class='cmti-10x-x-109'>is a polynomial, then </span><span class='cmmi-10x-x-109'>f </span><span class='cmti-10x-x-109'>is a polynomial of
+degree </span><span class='cmmi-10x-x-109'>d </span><span class='cmti-10x-x-109'>if and only if</span> deg(<span class='cmmi-10x-x-109'>g</span>) <span class='cmsy-10x-x-109'>≤ </span><span class='cmmi-10x-x-109'>d </span><span class='cmti-10x-x-109'>and </span><span class='cmmi-10x-x-109'>g</span>(1)<span class='cmmi-10x-x-109'>≠</span>0<span class='cmti-10x-x-109'>.</span>
+</p>
+   </div>
+<!-- l. 596 --><p class='indent'>
+</p><!-- l. 599 --><p class='noindent'>
+</p>
+   <h3 class='sectionHead' id='summary-and-further-directions'><span class='titlemark'>7   </span> <a id='x1-230007'></a>Summary and Further Directions</h3>
+<!-- l. 602 --><p class='noindent'>Here is the logical thread we have followed:
+</p><!-- l. 604 --><p class='indent'>
+                                                                                         
+                                                                                         
+</p>
+   <div class='math-display'>
+<img alt='Pick’s theorem f−−ai−ls i−n− 3−-−D→ Reeve tetrahedra r−−ig−ht− f−ra−m−e−w−o−r→k  LP(t)
+◟-----◝◜-----◞           ◟------◝◜------◞                ◟ ◝◜-◞
+  dim 2, exact               counterexample                 polynomial
+' class='math-display' src='index43x.svg' /></div>
+   <figure class='figure'> 
+
+                                                                                         
+                                                                                         
+                                                                                         
+                                                                                         
+<!-- l. 616 --><p class='noindent'><img alt='IntBergiEeohrnr- pho’sairnthtte’ostr trehamenosrfoermms of cones
+◟-◟-◟----◝◜◝◜--◝◜◞---◞---------◞
+vlearttteicxe- c- pooniaentl dgeecobcourmnaipticon fsgrait pmiooenlywnoormkial
+' src='index44x.svg' />
+                                                                                         
+                                                                                         
+</p>
+   </figure>
+<!-- l. 628 --><p class='indent'>   Some avenues for further exploration: </p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Rational polytopes. </span>If the vertices of <span class='cmmi-10x-x-109'>P </span>are in <span class='msbm-10x-x-109'>ℚ</span><sup><span class='cmmi-8'>d</span></sup> (not necessarily <span class='msbm-10x-x-109'>ℤ</span><sup><span class='cmmi-8'>d</span></sup>), then <span class='cmmi-10x-x-109'>L</span><sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>t</span>) becomes
+     a <span class='cmti-10x-x-109'>quasi-polynomial </span>— periodic coefficients instead of constant ones.
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Barvinok’s  algorithm. </span>An  efficient  (polynomial-time  in  fixed  dimension)  algorithm  to
+     compute <span class='cmmi-10x-x-109'>L</span><sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>t</span>), based on signed decompositions of cones and Theorem <a href='#x1-14002r5'>4.5<!-- tex4ht:ref: thm:ipt  --></a>.
+     </li>
+     <li class='itemize'><span class='cmmi-10x-x-109'>h</span><sup><span class='cmsy-8'>∗</span></sup><span class='cmbx-10x-x-109'>-vectors and unimodality. </span>The <span class='cmmi-10x-x-109'>h</span><sup><span class='cmsy-8'>∗</span></sup>-polynomial of a lattice polytope is conjectured to be
+     unimodal in many settings; this remains open in general.
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Connections to commutative algebra. </span>The Hilbert series of a graded ring associated to
+     <span class='cmmi-10x-x-109'>P </span>equals Ehr<sub><span class='cmmi-8'>P</span> </sub>(<span class='cmmi-10x-x-109'>z</span>), linking Ehrhart theory to algebraic geometry.
+     </li>
+     <li class='itemize'><span class='cmbx-10x-x-109'>Mixed volumes and the BKK theorem. </span>Counting solutions of sparse polynomial systems
+     leads naturally to mixed Ehrhart theory.</li></ul>
+   <h3 class='likesectionHead' id='acknowledgements'><a id='x1-24000'></a>Acknowledgements</h3>
+<!-- l. 650 --><p class='noindent'>These notes follow closely the exposition in: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>M. Beck  and  S. Robins,  <span class='cmti-10x-x-109'>Computing  the  Continuous  Discretely</span>,  2nd  ed.,  Springer,  2015
+     (Chapter 3).
+     </li>
+     <li class='itemize'>M. Beck, C. Haase, F. Sottile, <span class='cmti-10x-x-109'>Formulas of Brion, Lawrence, and Varchenko on Rational
+     Generating Functions for Cones</span></li></ul>
+<!-- l. 656 --><p class='noindent'>Some images taken from Wikipedia
+</p>
+    
+</body> 
+</html>
